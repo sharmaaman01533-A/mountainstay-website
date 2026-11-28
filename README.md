@@ -1,14 +1,12 @@
 # mountainstay-website
 
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>MountainStay | Discover Your Perfect Stay</title>
+<title>MountainStay | Himachal Pradesh</title>
 
 <style>
 * {
@@ -17,24 +15,30 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Arial, sans-serif;
-  background: #f8f8f4;
-  color: #24372f;
+  color: #26352d;
+  background: #f7f8f5;
+  line-height: 1.6;
 }
 
 header {
-  background: #173b32;
-  padding: 20px 7%;
+  background: #153d30;
+  color: white;
+  padding: 16px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  gap: 12px;
 }
 
 .logo {
-  color: #e6c58b;
-  font-size: 25px;
+  font-size: 24px;
   font-weight: bold;
 }
 
@@ -42,214 +46,166 @@ nav a {
   color: white;
   text-decoration: none;
   margin-left: 18px;
-  font-size: 14px;
 }
 
 .hero {
-  min-height: 480px;
-  padding: 90px 8%;
-  display: flex;
-  align-items: center;
-  color: white;
+  min-height: 440px;
   background:
-  linear-gradient(90deg, #102c26dd, #102c2633),
-  url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1600");
-  background-size: cover;
-  background-position: center;
-}
-
-.hero-content {
-  max-width: 600px;
+    linear-gradient(#10251d88, #10251d88),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85")
+    center/cover;
+  color: white;
+  text-align: center;
+  padding: 110px 20px 70px;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 6vw, 62px);
-  margin-bottom: 20px;
+  font-size: clamp(32px, 6vw, 52px);
+  margin-bottom: 12px;
 }
 
 .hero p {
-  line-height: 1.7;
+  font-size: 18px;
   margin-bottom: 25px;
 }
 
 .btn {
   display: inline-block;
-  background: #d9b675;
-  color: #173b32;
-  padding: 14px 24px;
+  background: #d99a42;
+  color: #17271f;
   border: none;
-  border-radius: 5px;
+  padding: 13px 23px;
+  border-radius: 7px;
+  font-size: 16px;
+  font-weight: bold;
   text-decoration: none;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.search {
-  width: 88%;
-  max-width: 1050px;
-  margin: -35px auto 0;
-  padding: 25px;
-  background: white;
-  border-radius: 10px;
-  box-shadow: 0 8px 25px #00000015;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr) auto;
-  gap: 15px;
-  position: relative;
-}
-
-.search label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: bold;
-  font-size: 13px;
-}
-
-.search select,
-.search input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  background: white;
-}
-
-.search button {
-  background: #173b32;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  padding: 12px 18px;
-  align-self: end;
   cursor: pointer;
 }
 
 section {
-  padding: 70px 7%;
+  padding: 55px 7%;
 }
 
 .section-heading {
   text-align: center;
-  margin-bottom: 35px;
+  margin-bottom: 30px;
 }
 
 .section-heading h2 {
-  font-size: 32px;
-  margin-bottom: 12px;
+  font-size: 30px;
+  color: #153d30;
 }
 
-.section-heading p {
-  color: #777;
-}
-
-.listings {
+.search-box {
+  background: white;
+  max-width: 850px;
+  margin: -35px auto 0;
+  position: relative;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #00000018;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d6ddd8;
+  border-radius: 6px;
+  font-size: 15px;
+  background: white;
+}
+
+.search-box button {
+  width: 100%;
+}
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 24px;
 }
 
-.hotel-card {
+.property-card {
   background: white;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 5px 20px #00000012;
-  transition: transform .2s;
+  box-shadow: 0 4px 18px #00000012;
 }
 
-.hotel-card:hover {
-  transform: translateY(-5px);
-}
-
-.hotel-card img {
+.property-card img {
   width: 100%;
-  height: 220px;
+  height: 210px;
   object-fit: cover;
 }
 
-.hotel-info {
-  padding: 20px;
+.property-info {
+  padding: 18px;
 }
 
-.tag {
-  display: inline-block;
-  background: #e6f0e9;
-  color: #28583d;
-  padding: 6px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-
-.hotel-info h3 {
-  margin-bottom: 10px;
-}
-
-.location {
-  color: #777;
-  margin-bottom: 15px;
-  font-size: 14px;
+.property-info h3 {
+  color: #153d30;
+  margin-bottom: 5px;
 }
 
 .price {
-  font-size: 21px;
+  color: #b47724;
+  font-size: 19px;
   font-weight: bold;
-  color: #173b32;
-  margin-bottom: 18px;
+  margin: 10px 0;
 }
 
-.price small {
-  font-size: 12px;
-  font-weight: normal;
-  color: #777;
-}
-
-.hotel-info button {
+.property-info .btn {
   width: 100%;
+  text-align: center;
+}
+
+.booking-form {
+  max-width: 600px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px #00000012;
+}
+
+.booking-form label {
+  display: block;
+  margin: 15px 0 7px;
+  font-weight: bold;
+}
+
+.booking-form button {
+  width: 100%;
+  margin-top: 20px;
 }
 
 .about {
+  background: #eaf0eb;
   text-align: center;
-  background: #eaf0e9;
-}
-
-.about p {
-  max-width: 650px;
-  margin: 15px auto 0;
-  line-height: 1.8;
 }
 
 footer {
-  background: #173b32;
+  background: #153d30;
   color: white;
-  padding: 30px 15px;
   text-align: center;
+  padding: 25px;
 }
 
-@media(max-width: 750px) {
-  .listings {
-    grid-template-columns: 1fr;
-  }
-
-  .search {
-    grid-template-columns: 1fr;
-  }
-
+@media(max-width: 600px) {
   header {
-    gap: 15px;
+    justify-content: center;
+    text-align: center;
   }
 
   nav a {
-    margin-left: 8px;
-    font-size: 12px;
+    margin: 0 7px;
   }
 
   .hero {
-    min-height: 420px;
-    padding: 55px 22px;
-  }
-
-  section {
-    padding: 50px 20px;
+    padding-top: 85px;
   }
 }
 </style>
@@ -259,156 +215,192 @@ footer {
 
 <header>
   <div class="logo">MountainStay 🏔️</div>
-
   <nav>
     <a href="#home">Home</a>
     <a href="#stays">Stays</a>
+    <a href="#booking">Booking</a>
     <a href="#about">About</a>
   </nav>
 </header>
 
-<div class="hero" id="home">
-  <div class="hero-content">
-    <h1>Discover Your Perfect Mountain Escape</h1>
-    <p>
-      Explore beautiful hotels and peaceful homestays
-      across Himachal Pradesh.
-    </p>
-    <a href="#stays" class="btn">Explore Properties</a>
-  </div>
-</div>
+<main>
 
-<div class="search">
-  <div>
-    <label>Destination</label>
-    <select id="destination">
-      <option value="all">All destinations</option>
-      <option value="Manali">Manali</option>
-      <option value="Shimla">Shimla</option>
-      <option value="Kasol">Kasol</option>
-    </select>
-  </div>
+<section class="hero" id="home">
+  <h1>Discover Beautiful Himachal</h1>
+  <p>Find your perfect mountain getaway.</p>
+  <a href="#stays" class="btn">Explore Stays</a>
+</section>
 
-  <div>
-    <label>Check-in</label>
-    <input type="date" id="checkin">
-  </div>
+<div class="search-box">
+  <select id="destination">
+    <option value="all">All Destinations</option>
+    <option value="Manali">Manali</option>
+    <option value="Shimla">Shimla</option>
+    <option value="Kasol">Kasol</option>
+  </select>
 
-  <div>
-    <label>Guests</label>
-    <select id="guests">
-      <option>2 Guests</option>
-      <option>1 Guest</option>
-      <option>3 Guests</option>
-      <option>4 Guests</option>
-    </select>
-  </div>
+  <input type="date" id="searchDate">
 
-  <button onclick="searchStays()">Search Stays</button>
+  <select id="searchGuests">
+    <option value="1">1 Guest</option>
+    <option value="2" selected>2 Guests</option>
+    <option value="3">3 Guests</option>
+    <option value="4">4 Guests</option>
+  </select>
+
+  <button class="btn" onclick="searchStays()">Search Stays</button>
 </div>
 
 <section id="stays">
-
   <div class="section-heading">
-    <h2>Featured Mountain Stays</h2>
-    <p>Find a beautiful place for your next holiday.</p>
+    <h2>Explore Mountain Stays</h2>
+    <p>Discover sample stays across Himachal Pradesh.</p>
   </div>
 
-  <div class="listings" id="hotel-list">
+  <div class="property-grid" id="propertyGrid">
 
-    <div class="hotel-card" data-location="Manali">
-      <img
-        src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800"
-        alt="Mountain View Retreat">
-      <div class="hotel-info">
-        <span class="tag">Mountain Homestay</span>
+    <article class="property-card" data-location="Manali">
+      <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80" alt="Mountain accommodation">
+      <div class="property-info">
         <h3>Mountain View Retreat</h3>
-        <p class="location">📍 Manali, Himachal Pradesh</p>
-        <p class="price">₹3,499 <small>/ night</small></p>
-        <button class="btn" onclick="showDetails('Mountain View Retreat','Manali','₹3,499')">
-          View Details
-        </button>
+        <p>📍 Manali, Himachal Pradesh</p>
+        <p class="price">₹3,499 / night</p>
+        <button class="btn" onclick="chooseProperty('Mountain View Retreat')">Enquire Now</button>
       </div>
-    </div>
+    </article>
 
-    <div class="hotel-card" data-location="Shimla">
-      <img
-        src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=800"
-        alt="Pine Valley Homestay">
-      <div class="hotel-info">
-        <span class="tag">Cozy Homestay</span>
+    <article class="property-card" data-location="Shimla">
+      <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80" alt="Wooden cottage">
+      <div class="property-info">
         <h3>Pine Valley Homestay</h3>
-        <p class="location">📍 Shimla, Himachal Pradesh</p>
-        <p class="price">₹2,499 <small>/ night</small></p>
-        <button class="btn" onclick="showDetails('Pine Valley Homestay','Shimla','₹2,499')">
-          View Details
-        </button>
+        <p>📍 Shimla, Himachal Pradesh</p>
+        <p class="price">₹2,499 / night</p>
+        <button class="btn" onclick="chooseProperty('Pine Valley Homestay')">Enquire Now</button>
       </div>
-    </div>
+    </article>
 
-    <div class="hotel-card" data-location="Kasol">
-      <img
-        src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=800"
-        alt="Riverside Escape">
-      <div class="hotel-info">
-        <span class="tag">Nature Retreat</span>
+    <article class="property-card" data-location="Kasol">
+      <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80" alt="Mountain riverside scenery">
+      <div class="property-info">
         <h3>Riverside Escape</h3>
-        <p class="location">📍 Kasol, Himachal Pradesh</p>
-        <p class="price">₹2,999 <small>/ night</small></p>
-        <button class="btn" onclick="showDetails('Riverside Escape','Kasol','₹2,999')">
-          View Details
-        </button>
+        <p>📍 Kasol, Himachal Pradesh</p>
+        <p class="price">₹2,999 / night</p>
+        <button class="btn" onclick="chooseProperty('Riverside Escape')">Enquire Now</button>
       </div>
-    </div>
+    </article>
 
   </div>
+  <p id="noResults" style="display:none;text-align:center;margin-top:20px;">No sample stays found for this destination.</p>
+</section>
+
+<section id="booking">
+  <div class="section-heading">
+    <h2>Plan Your Mountain Getaway</h2>
+    <p>Send a booking enquiry.</p>
+  </div>
+
+  <form class="booking-form" id="bookingForm">
+
+    <label for="guestName">Your Name</label>
+    <input type="text" id="guestName" placeholder="Enter your name" required>
+
+    <label for="property">Select Property</label>
+    <select id="property" required>
+      <option value="">Choose a property</option>
+      <option>Mountain View Retreat</option>
+      <option>Pine Valley Homestay</option>
+      <option>Riverside Escape</option>
+    </select>
+
+    <label for="bookingDate">Check-in Date</label>
+    <input type="date" id="bookingDate" required>
+
+    <label for="guestCount">Number of Guests</label>
+    <select id="guestCount">
+      <option>1 Guest</option>
+      <option selected>2 Guests</option>
+      <option>3 Guests</option>
+      <option>4 Guests</option>
+    </select>
+
+    <button class="btn" type="submit">Send Enquiry</button>
+
+  </form>
 </section>
 
 <section class="about" id="about">
-  <h2>About MountainStay</h2>
+  <div class="section-heading">
+    <h2>About MountainStay</h2>
+  </div>
   <p>
-    MountainStay helps travellers discover beautiful
-    hotels and homestays in Himachal Pradesh.
-    Find your next mountain escape with us.
+    MountainStay is a demo platform concept designed to help travellers
+    explore hotels and homestays in the beautiful hills of Himachal Pradesh.
   </p>
 </section>
 
+</main>
+
 <footer>
-  <p>© 2026 MountainStay. All Rights Reserved.</p>
-  <p>Discover Himachal. Stay closer to nature.</p>
+  <p>© 2026 MountainStay. All rights reserved.</p>
+  <p>Explore Himachal. Stay closer to nature.</p>
 </footer>
 
 <script>
 function searchStays() {
-  const destination =
-    document.getElementById("destination").value;
-
-  const cards =
-    document.querySelectorAll(".hotel-card");
+  const destination = document.getElementById("destination").value;
+  const cards = document.querySelectorAll(".property-card");
+  let visibleCount = 0;
 
   cards.forEach(card => {
-    if (destination === "all" ||
-        card.dataset.location === destination) {
-      card.style.display = "block";
-    } else {
-      card.style.display = "none";
-    }
+    const location = card.dataset.location;
+    const show = destination === "all" || location === destination;
+
+    card.style.display = show ? "block" : "none";
+
+    if (show) visibleCount++;
   });
 
-  document.getElementById("stays").scrollIntoView({
+  document.getElementById("noResults").style.display =
+    visibleCount === 0 ? "block" : "none";
+}
+
+function chooseProperty(name) {
+  document.getElementById("property").value = name;
+  document.getElementById("booking").scrollIntoView({
     behavior: "smooth"
   });
 }
 
-function showDetails(name, location, price) {
+const today = new Date().toISOString().split("T")[0];
+
+document.getElementById("searchDate").min = today;
+document.getElementById("bookingDate").min = today;
+
+document.getElementById("bookingForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("guestName").value;
+  const property = document.getElementById("property").value;
+  const date = document.getElementById("bookingDate").value;
+  const guests = document.getElementById("guestCount").value;
+
   alert(
-    "Property: " + name +
-    "\nLocation: " + location +
-    "\nPrice: " + price + " per night" +
-    "\n\nThis is a demo listing. Booking enquiry will be added next."
+    "Demo Enquiry Submitted!\n\n" +
+    "Name: " + name +
+    "\nProperty: " + property +
+    "\nCheck-in: " + date +
+    "\nGuests: " + guests +
+    "\n\nThis is only a demo. No actual booking was made or saved."
   );
-}
+
+  this.reset();
+});
 </script>
 
 </body>
 </html>
+
+
+
+
+  
