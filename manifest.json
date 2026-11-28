@@ -1,0 +1,20 @@
+
+{
+  "name": "MountainStay",
+  "short_name": "MountainStay",
+  "description": "Discover premium hotels and homestays in Himachal Pradesh.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f8f5",
+  "theme_color": "#153d30",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/201/201623.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
